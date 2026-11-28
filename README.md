@@ -1,40 +1,25 @@
-# Global Lightfield Theory Lean
+# China Tax Lean
 
-A Lean 4 formalization of selected abstract and algebraic claims from the Global Lightfield Theory. The project makes its assumptions visible and keeps theorem scope close to the mathematics represented in Lean.
+中国大陆税务计费的 Lean 4 机器检查内核。
 
-## Current scope
+## 当前范围
 
-This project formalizes typed interfaces for a field, transport model, BSDF and observation; embeds a constant Lambertian response into an abstract BSDF interface; proves a finite geometric identity for a nilpotent event operator; and proves linear kernel criteria for first order target invariance and added observation channels. A concrete two-coordinate example shows that detecting one dark direction does not establish full target identifiability.
+- 个人所得税：年度综合所得、标准扣除、税率表和速算扣除数。
+- 企业所得税：标准税率下的应纳税所得额与应纳税额。
+- 增值税：价税分离、销项税、进项抵扣、留抵结转和简易计税参数。
+- 其他税种暂不建模。
 
-The formalization does not establish a Maxwell-to-ray bridge, convergence for an infinite-dimensional transport operator, real-material accuracy, recovery from a universal finite set of views, or validation against independent ground truth. See [SCOPE_AND_LIMITATIONS.md](SCOPE_AND_LIMITATIONS.md) and [FORMALIZATION_MAP.md](FORMALIZATION_MAP.md).
+所有金额使用精确有理数 `ℚ`。舍入、申报期限、征管流程、优惠资格和交易资格由调用方或后续模块处理。
 
-## Build
+## 服务器验证
 
-Requirements are pinned to Lean 4.36.0 and Mathlib 4.36.0.
+服务器工作目录为 `/root/china-tax-lean`，使用 Lean 4.36.0 和 Mathlib 4.36.0。
 
 ```sh
-lake exe cache get
-lake build
+ELAN_HOME=/root/china-tax-lean/.elan-home /root/china-tax-lean/.elan-home/bin/lake build
+ELAN_HOME=/root/china-tax-lean/.elan-home /root/china-tax-lean/.elan-home/bin/lake env lean ChinaTaxTest.lean
 ```
 
-The cache command is an optional speed-up. A clean environment can instead let Lake fetch dependencies and build them. For the server verification in this project, Lake ran under a four-core CPU affinity limit. Lake itself does not expose a `-j` flag in this version.
+## 法律边界
 
-## Project layout
-
-- `GlobalLightfieldTheory/Basic.lean`: abstract field, target and observation carriers.
-- `GlobalLightfieldTheory/Transport.lean`: typed transport-model interface.
-- `GlobalLightfieldTheory/Lambertian.lean`: constant-response special case of a general BSDF interface.
-- `GlobalLightfieldTheory/Resolvent.lean`: finite geometric and nilpotent inverse identities.
-- `GlobalLightfieldTheory/Identifiability.lean`: kernels, same-fiber invariance and factorization interfaces.
-- `GlobalLightfieldTheory/Channels.lean`: paired channels, partial gain, and a counterexample to full identifiability.
-- `GlobalLightfieldTheory/Scope.lean`: explicit statements of unformalized validation obligations.
-- `GlobalLightfieldTheory/Tests/`: compile-time examples for the library claims.
-
-## Source theory
-
-The mathematical source is the Global-LF research note “非朗伯全域光场统一理论定理” (2026-11-14), especially UT2–UT15, together with the synthesis and gate-matrix notes dated 2026-11-13. The formalization map records what each Lean theorem covers and where it narrows or leaves the source claim conditional.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
-
+本仓库是可审计的算术内核，不构成税务申报软件或法律意见。详见 `LEGAL_SCOPE.md`。

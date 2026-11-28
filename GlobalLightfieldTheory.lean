@@ -1,9 +1,0 @@
-import GlobalLightfieldTheory.Basic
-import GlobalLightfieldTheory.Transport
-import GlobalLightfieldTheory.Lambertian
-import GlobalLightfieldTheory.Scope
-import GlobalLightfieldTheory.Resolvent
-import GlobalLightfieldTheory.Identifiability
-import GlobalLightfieldTheory.Channels
-
-import GlobalLightfieldTheory.ChinaTax

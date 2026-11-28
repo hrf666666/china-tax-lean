@@ -1,5 +1,9 @@
 .lake/
 .elan-home/
 .tool-install/
-.cache/
-*.log
+*.olean
+*.ilean
+*.c
+*.trace
+build/
+__pycache__/

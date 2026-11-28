@@ -1,7 +1,7 @@
-import GlobalLightfieldTheory.ChinaTax
+import ChinaTax
 import Mathlib.Tactic.NormNum
 
-open GlobalLightfieldTheory
+open ChinaTax
 
 example : vatInclusive 100 (13 / 100 : ℚ) = 113 := by
   norm_num [vatInclusive, vatOutput]
